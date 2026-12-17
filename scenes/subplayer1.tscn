@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ccdff51p0h3n3"]
+
+[ext_resource type="Script" uid="uid://bqlf18hirwujf" path="res://scripts/player.gd" id="1_oark1"]
+[ext_resource type="Texture2D" uid="uid://27s2d88efbpv" path="res://icon.svg" id="2_71kng"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_20dm0"]
+size = Vector2(128, 128)
+
+[node name="Node2D" type="Node2D" unique_id=1242290297]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1593863788]
+script = ExtResource("1_oark1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2129189843]
+shape = SubResource("RectangleShape2D_20dm0")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=765583849]
+texture = ExtResource("2_71kng")
+
+[node name="Timer" type="Timer" parent="CharacterBody2D" unique_id=1393048849]
+
+[connection signal="timeout" from="CharacterBody2D/Timer" to="CharacterBody2D" method="_on_timer_timeout"]
